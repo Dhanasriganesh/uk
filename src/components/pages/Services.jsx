@@ -146,7 +146,7 @@ export default function Services() {
       </section>
 
       <section className="site-container pb-12 sm:pb-16 lg:pb-20">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3 xl:gap-7">
           {slides.map((slide) => (
             <Link
               key={slide.link}

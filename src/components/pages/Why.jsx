@@ -26,7 +26,7 @@ function Why() {
           </p>
         </div>
 
-        <div className="mb-10 grid grid-cols-1 gap-4 sm:mb-14 sm:grid-cols-2 sm:gap-6 lg:mb-16 lg:grid-cols-4">
+        <div className="mb-10 grid grid-cols-1 gap-4 sm:mb-14 sm:grid-cols-2 sm:gap-6 lg:mb-16 xl:grid-cols-4">
           {features.map((feature, idx) => (
             <div
               key={idx}
@@ -51,7 +51,7 @@ function Why() {
           <h3 className="mb-6 text-lg font-bold text-gray-900 sm:mb-8 sm:text-xl lg:text-2xl" style={{ fontFamily: 'Playfair Display, serif' }}>
             {content.promisesTitle || 'Our Commitment to You'}
           </h3>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4 xl:gap-6 2xl:gap-8">
             {promises.map((promise, idx) => (
               <div
                 key={idx}

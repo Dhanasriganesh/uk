@@ -87,7 +87,7 @@ function Team() {
         </div>
       </header>
 
-      <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-6 lg:gap-4 xl:gap-5">
+      <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-6 xl:gap-4 2xl:gap-5">
         {members.map((member, idx) => (
           <TeamMemberCard
             key={`${member.name}-${idx}`}

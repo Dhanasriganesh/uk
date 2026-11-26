@@ -136,7 +136,7 @@ export default function Contact() {
         <h2 className="mb-8 text-center text-2xl font-bold text-[#111111] sm:mb-10 sm:text-3xl">
           {hub.cardsSectionTitle}
         </h2>
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-7">
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4 xl:gap-7">
           {contactCards.map((card) => (
             <article
               key={card.title}

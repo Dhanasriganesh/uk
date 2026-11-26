@@ -83,17 +83,17 @@ function Header() {
         showHeader ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
-      <div className="site-container flex h-full min-w-0 items-center gap-2 sm:gap-3 lg:gap-4">
+      <div className="site-container flex h-full min-w-0 flex-nowrap items-center gap-2 overflow-hidden sm:gap-3 lg:gap-3 2xl:gap-4">
         <Link to="/" className="flex h-full shrink-0 items-center py-1" aria-label="ATS home">
           <img
             src={logoSrc}
             alt={settings.siteName || 'ATS'}
-            className="h-9 w-auto max-h-[calc(var(--header-height)-0.75rem)] object-contain sm:h-10 lg:h-11 xl:h-12"
+            className="h-9 w-auto max-h-[calc(var(--header-height)-0.75rem)] object-contain sm:h-10 lg:h-10 xl:h-11 2xl:h-12"
           />
         </Link>
 
-        <nav className="hidden min-w-0 flex-1 items-center justify-center xl:flex" aria-label="Main">
-          <ul className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-1 lg:gap-x-3 xl:gap-x-5 2xl:gap-x-8">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center overflow-hidden xl:flex" aria-label="Main">
+          <ul className="flex min-w-0 flex-nowrap items-center justify-center gap-x-2 lg:gap-x-2.5 xl:gap-x-3 2xl:gap-x-6">
             {navLinks.map((link) => (
               <li key={link.name} className="relative flex list-none items-center">
                 <div
@@ -103,7 +103,7 @@ function Header() {
                 >
                   <Link
                     to={link.path}
-                    className={`relative inline-flex items-center gap-0.5 whitespace-nowrap py-1 text-[13px] font-semibold leading-none transition-colors lg:text-[13px] xl:text-[14px] 2xl:text-[15px] ${
+                    className={`relative inline-flex items-center gap-0.5 whitespace-nowrap py-1 text-[12px] font-semibold leading-none transition-colors xl:text-[13px] 2xl:text-[14px] ${
                       isActive(link.path) ? 'text-[#dc2626]' : 'text-[#111111] hover:text-[#dc2626]'
                     }`}
                   >
@@ -143,7 +143,7 @@ function Header() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:ml-0 lg:gap-2 xl:gap-3">
+        <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:ml-0 lg:gap-2">
           <SiteSearch
             navLinks={navLinks}
             hiddenPageIds={hiddenPageIds}
@@ -154,10 +154,10 @@ function Header() {
           {showQuote ? (
           <Link
             to="/contact"
-            className="hidden h-9 items-center gap-1.5 rounded-[10px] bg-[#ef4444] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#dc2626] md:inline-flex xl:h-10 xl:px-5 xl:text-[14px]"
+            className="hidden h-9 items-center gap-1.5 rounded-[10px] bg-[#ef4444] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#dc2626] md:inline-flex 2xl:h-10 2xl:px-5 2xl:text-[14px]"
           >
-            <span className="hidden xl:inline">Request a Quote</span>
-            <span className="xl:hidden">Quote</span>
+            <span className="hidden 2xl:inline">Request a Quote</span>
+            <span className="2xl:hidden">Quote</span>
             <svg className="h-4 w-4 shrink-0 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7-7 7M21 12H3" />
             </svg>

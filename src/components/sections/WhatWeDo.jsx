@@ -184,7 +184,7 @@ export default function WhatWeDo() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-7 lg:grid-cols-4 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-7 xl:grid-cols-4 xl:gap-6 2xl:gap-8">
           {cards.map((card, index) => (
             <article
               key={card.title}

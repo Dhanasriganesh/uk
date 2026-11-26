@@ -23,7 +23,7 @@ function Home() {
     <div className="page-shell bg-white text-[#111111]">
       <main className="m-0 w-full max-w-full p-0">
         <section
-          className="relative overflow-hidden bg-white py-8 sm:py-12 lg:py-14 xl:py-16"
+          className="relative overflow-hidden bg-white py-8 sm:py-10 lg:py-12 2xl:py-16"
           aria-label="Hero"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -73,9 +73,9 @@ function Home() {
           </div>
 
           <div className="site-container relative z-10 w-full min-w-0">
-            <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-8 lg:gap-10 xl:gap-14 2xl:gap-16">
+            <div className="grid min-w-0 grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-6 lg:gap-8 xl:gap-10 2xl:gap-16">
               <div className="flex w-full min-w-0 flex-col justify-center self-center text-center md:text-left">
-                <h1 className="text-[clamp(1.75rem,3.5vw+0.5rem,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">
+                <h1 className="text-[clamp(1.65rem,2.2vw+0.7rem,2.75rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-black">
                   <span className="block">
                     {hero.line1 || 'Continuous'}{' '}
                     <span className="text-[#dc2626]">{hero.line1Highlight || 'innovation'}</span>
@@ -98,7 +98,7 @@ function Home() {
                     ref={videoRef}
                     src={hero.videoUrl}
                     fallback={HERO_VIDEO_URL}
-                    className="aspect-video h-auto w-full max-h-[min(56vw,420px)] object-cover sm:max-h-[min(50vw,460px)] md:max-h-[min(42vw,480px)] lg:max-h-[min(48vh,520px)] xl:max-h-[560px] 2xl:max-h-[600px]"
+                    className="aspect-video h-auto w-full max-h-[min(56vw,360px)] object-cover sm:max-h-[min(50vw,400px)] md:max-h-[min(38vw,420px)] lg:max-h-[min(42vh,440px)] xl:max-h-[480px] 2xl:max-h-[560px]"
                     autoPlay
                     muted
                     loop
