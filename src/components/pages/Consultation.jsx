@@ -7,6 +7,8 @@ import {
   CONSULTATION_SERVICES,
 } from '../consultation/consultationHubDefaults'
 import { LuArrowRight } from 'react-icons/lu'
+import { useSiteSettings } from '../../context/CmsContext'
+import { getHiddenPageIds, isPublicPathHidden } from '../../cms/pageVisibility'
 
 function mergeServices(cmsServices) {
   return CONSULTATION_SERVICES.map((def, i) => {
@@ -22,8 +24,11 @@ function mergeServices(cmsServices) {
 
 export default function Consultation() {
   const { content } = useCmsPage('consultation')
+  const { settings } = useSiteSettings()
   const hub = { ...CONSULTATION_HUB_DEFAULTS, ...content }
-  const services = mergeServices(content.services)
+  const services = mergeServices(content.services).filter(
+    (service) => !isPublicPathHidden(service.path, getHiddenPageIds(settings))
+  )
   const ctaSection = { ...CONSULTATION_HUB_DEFAULTS.ctaSection, ...content.ctaSection }
   const cta = { ...CONSULTATION_HUB_DEFAULTS.cta, ...content.cta }
 

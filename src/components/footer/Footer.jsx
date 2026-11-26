@@ -9,6 +9,7 @@ import {
   mergeFooterHighlights,
   mergeLinkColumns,
 } from './footerDefaults'
+import { filterFooterLinkColumns, getHiddenPageIds, isPublicPathHidden } from '../../cms/pageVisibility'
 
 function SocialIcon({ name }) {
   if (name === 'LinkedIn') {
@@ -96,10 +97,13 @@ function Footer() {
   const footer = settings.footer || {}
   const logoSrc = settingsMediaUrl(settings.logoUrl) || logo
 
-  const linkColumns = mergeLinkColumns(footer.linkColumns)
+  const hiddenPageIds = getHiddenPageIds(settings)
+  const linkColumns = filterFooterLinkColumns(mergeLinkColumns(footer.linkColumns), hiddenPageIds)
   const highlights = mergeFooterHighlights(footer.highlights)
   const socialLinks = footer.socialLinks || []
-  const legalLinks = footer.legalLinks || []
+  const legalLinks = (footer.legalLinks || []).filter(
+    (link) => !isPublicPathHidden(link.url || link.path, hiddenPageIds)
+  )
 
   const contactRows = [
     { Icon: LuMapPin, text: resolveSiteAddress(settings) },

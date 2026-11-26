@@ -218,6 +218,12 @@ export function mergePageContent(pageId, defaults, remote) {
     merged.contact = { ...defaults.contact, ...merged.contact }
   }
 
+  if (pageId === 'settings') {
+    merged.hiddenPageIds = Array.isArray(remote?.hiddenPageIds)
+      ? [...new Set(remote.hiddenPageIds.filter((id) => typeof id === 'string' && id.trim()))]
+      : []
+  }
+
   if (CONSULTATION_SERVICE_IDS.includes(pageId)) {
     merged.eyebrow = cmsStringOrFallback(merged.eyebrow, defaults.eyebrow)
     merged.title = cmsStringOrFallback(merged.title, defaults.title)

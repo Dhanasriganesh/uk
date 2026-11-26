@@ -1,4 +1,5 @@
 import { SERVICES } from '../cms/servicesRegistry'
+import { isPublicPathHidden } from '../cms/pageVisibility'
 
 const EXTRA_PAGES = [
   { name: 'About Us', path: '/about', category: 'Company', keywords: ['about', 'glance'] },
@@ -22,7 +23,7 @@ function addItem(items, seen, item) {
 }
 
 /** Flatten nav links and merge with all routable site pages for header search. */
-export function buildSiteSearchIndex(navLinks = []) {
+export function buildSiteSearchIndex(navLinks = [], hiddenPageIds = []) {
   const items = []
   const seen = new Set()
 
@@ -46,7 +47,7 @@ export function buildSiteSearchIndex(navLinks = []) {
 
   EXTRA_PAGES.forEach((page) => addItem(items, seen, page))
 
-  return items
+  return items.filter((item) => !isPublicPathHidden(item.path, hiddenPageIds))
 }
 
 function itemHaystack(item) {

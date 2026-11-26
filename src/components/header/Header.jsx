@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import logo from '../../assets/logo.png'
 import { useSiteSettings } from '../../context/CmsContext'
 import { mergeNavLinks } from './headerDefaults'
+import { filterNavLinks, getHiddenPageIds, isPageHidden } from '../../cms/pageVisibility'
 import SiteSearch from './SiteSearch'
 
 const SCROLL_THRESHOLD = 8
@@ -18,7 +19,9 @@ function ChevronDown() {
 function Header() {
   const location = useLocation()
   const { settings, settingsMediaUrl } = useSiteSettings()
-  const navLinks = mergeNavLinks(settings.header?.navLinks)
+  const hiddenPageIds = getHiddenPageIds(settings)
+  const navLinks = filterNavLinks(mergeNavLinks(settings.header?.navLinks), hiddenPageIds)
+  const showQuote = !isPageHidden('contact', hiddenPageIds)
   const logoSrc = settingsMediaUrl(settings.logoUrl) || logo
   const [openDropdown, setOpenDropdown] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -141,8 +144,14 @@ function Header() {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:ml-0 lg:gap-2 xl:gap-3">
-          <SiteSearch navLinks={navLinks} className="hidden md:block" onNavigate={closeMobile} />
+          <SiteSearch
+            navLinks={navLinks}
+            hiddenPageIds={hiddenPageIds}
+            className="hidden md:block"
+            onNavigate={closeMobile}
+          />
 
+          {showQuote ? (
           <Link
             to="/contact"
             className="hidden h-9 items-center gap-1.5 rounded-[10px] bg-[#ef4444] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#dc2626] md:inline-flex xl:h-10 xl:px-5 xl:text-[14px]"
@@ -153,6 +162,7 @@ function Header() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7-7 7M21 12H3" />
             </svg>
           </Link>
+          ) : null}
 
           <button
             type="button"
@@ -186,7 +196,12 @@ function Header() {
             onClick={(e) => e.stopPropagation()}
           >
             <nav className="flex flex-col p-6" aria-label="Mobile">
-              <SiteSearch navLinks={navLinks} className="mb-4 w-full xl:hidden" onNavigate={closeMobile} />
+              <SiteSearch
+                navLinks={navLinks}
+                hiddenPageIds={hiddenPageIds}
+                className="mb-4 w-full xl:hidden"
+                onNavigate={closeMobile}
+              />
               {navLinks.map((link) => (
                 <div key={link.name} className="border-b border-[#f1f1f1] py-3 last:border-0">
                   <div className="flex items-center justify-between gap-2">
@@ -230,16 +245,18 @@ function Header() {
                   )}
                 </div>
               ))}
-              <Link
-                to="/contact"
-                onClick={closeMobile}
-                className="mt-4 flex h-9 items-center justify-center gap-2 rounded-[10px] bg-[#ef4444] px-4 text-[13px] font-semibold text-white hover:bg-[#dc2626]"
-              >
-                Request a Quote
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7-7 7M21 12H3" />
-                </svg>
-              </Link>
+              {showQuote ? (
+                <Link
+                  to="/contact"
+                  onClick={closeMobile}
+                  className="mt-4 flex h-9 items-center justify-center gap-2 rounded-[10px] bg-[#ef4444] px-4 text-[13px] font-semibold text-white hover:bg-[#dc2626]"
+                >
+                  Request a Quote
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7-7 7M21 12H3" />
+                  </svg>
+                </Link>
+              ) : null}
             </nav>
           </div>
         </div>

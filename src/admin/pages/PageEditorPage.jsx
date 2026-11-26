@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { LuRotateCcw, LuSave } from 'react-icons/lu'
+import { LuEye, LuEyeOff, LuRotateCcw, LuSave } from 'react-icons/lu'
 import { getPageMeta } from '../../cms/pageRegistry'
 import { getDefaultContent } from '../../cms/defaultContent'
 import {
@@ -22,11 +22,14 @@ import Alert from '../components/ui/Alert'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import Spinner from '../components/ui/Spinner'
+import { useHiddenPages } from '../hooks/useHiddenPages'
+import { canRemovePage, isPageHidden } from '../../cms/pageVisibility'
 
 export default function PageEditorPage() {
   const { pageId } = useParams()
   const meta = getPageMeta(pageId)
   const { user } = useAuth()
+  const { hiddenPageIds, setPageHidden, updating: visibilityUpdating } = useHiddenPages()
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -34,6 +37,25 @@ export default function PageEditorPage() {
   const isDirtyRef = useRef(false)
 
   const isSettings = pageId === 'settings'
+  const removable = canRemovePage(pageId)
+  const hidden = isPageHidden(pageId, hiddenPageIds)
+
+  const toggleVisibility = async () => {
+    const nextHidden = !hidden
+    const ok = confirm(
+      nextHidden
+        ? `Remove “${meta.label}” from the website?\n\nIt will disappear from menus, search, and the live site. You can restore it later.`
+        : `Restore “${meta.label}” to the website?`
+    )
+    if (!ok) return
+    try {
+      await setPageHidden(pageId, nextHidden)
+      setMessage(nextHidden ? 'Page removed from the website.' : 'Page restored to the website.')
+      setTimeout(() => setMessage(''), 3000)
+    } catch (err) {
+      setMessage(`Error: ${err.message}`)
+    }
+  }
 
   useEffect(() => {
     isDirtyRef.current = false
@@ -122,7 +144,7 @@ export default function PageEditorPage() {
     isDirtyRef.current = true
     setData(
       isSettings
-        ? mergePageContent('settings', getDefaultContent('settings'), {})
+        ? mergePageContent('settings', getDefaultContent('settings'), { hiddenPageIds })
         : structuredClone(getDefaultContent(pageId))
     )
   }
@@ -146,9 +168,22 @@ export default function PageEditorPage() {
           { label: meta.label },
         ]}
         title={meta.label}
-        description={meta.description}
+        description={hidden ? `${meta.description} Currently removed from the live site.` : meta.description}
         actions={
           <>
+            {removable ? (
+              <Button
+                variant={hidden ? 'secondary' : 'danger'}
+                size="md"
+                icon={hidden ? LuEye : LuEyeOff}
+                fullWidth
+                onClick={toggleVisibility}
+                disabled={visibilityUpdating}
+                className="lg:w-auto"
+              >
+                {visibilityUpdating ? 'Updating…' : hidden ? 'Restore to site' : 'Remove from site'}
+              </Button>
+            ) : null}
             <Button variant="secondary" size="md" icon={LuRotateCcw} fullWidth onClick={resetLocal} className="lg:w-auto">
               <span className="sm:hidden">Reset</span>
               <span className="hidden sm:inline">Reset locally</span>
@@ -160,6 +195,12 @@ export default function PageEditorPage() {
         }
         actionsClassName="hidden lg:flex"
       />
+
+      {hidden && (
+        <Alert variant="warning" className="mb-4 sm:mb-6">
+          This page is removed from the live website. Restore it to show it in menus and search again.
+        </Alert>
+      )}
 
       {message && (
         <Alert
@@ -183,6 +224,18 @@ export default function PageEditorPage() {
 
       {/* Fixed save bar — sits above mobile bottom nav */}
       <div className="fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] z-20 flex flex-col gap-2 border-t border-slate-200 bg-white/95 p-3 shadow-[0_-4px_24px_rgba(15,23,42,0.08)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-end sm:gap-3 sm:p-4 lg:relative lg:bottom-auto lg:mt-6 lg:rounded-2xl lg:border lg:shadow-sm">
+        {removable ? (
+          <Button
+            variant={hidden ? 'secondary' : 'danger'}
+            icon={hidden ? LuEye : LuEyeOff}
+            fullWidth
+            onClick={toggleVisibility}
+            disabled={visibilityUpdating}
+            className="sm:flex-1 lg:flex-none lg:w-auto"
+          >
+            {visibilityUpdating ? 'Updating…' : hidden ? 'Restore to site' : 'Remove from site'}
+          </Button>
+        ) : null}
         <Button variant="secondary" icon={LuRotateCcw} fullWidth onClick={resetLocal} className="sm:flex-1 lg:flex-none lg:w-auto">
           <span className="lg:hidden">Reset defaults</span>
           <span className="hidden lg:inline">Reset to defaults (local)</span>

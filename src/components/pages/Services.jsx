@@ -9,6 +9,8 @@ import {
   SERVICES_HUB_DEFAULTS,
 } from '../services/serviceDefaults'
 import { PRODUCT_MARQUEE_IMAGES } from '../products/productsHubDefaults'
+import { useSiteSettings } from '../../context/CmsContext'
+import { getHiddenPageIds, isPublicPathHidden } from '../../cms/pageVisibility'
 
 function ServiceCardImage({ src, fallback, alt }) {
   return (
@@ -76,6 +78,9 @@ function ServiceMarquee({ images }) {
 }
 
 export default function Services() {
+  const { settings } = useSiteSettings()
+  const hiddenPageIds = getHiddenPageIds(settings)
+
   return (
     <CmsPageProvider pageId="services">
       {({ content }) => {
@@ -86,7 +91,9 @@ export default function Services() {
     pageTitleHighlight: content.pageTitleHighlight || SERVICES_HUB_DEFAULTS.pageTitleHighlight,
     intro: content.intro || SERVICES_HUB_DEFAULTS.intro,
   }
-  const slides = mergeSlides(content.slides)
+  const slides = mergeSlides(content.slides).filter(
+    (slide) => !isPublicPathHidden(slide.link, hiddenPageIds)
+  )
   const ctaSection = { ...SERVICES_HUB_DEFAULTS.ctaSection, ...content.ctaSection }
   const cta = { ...SERVICES_HUB_DEFAULTS.cta, ...content.cta }
   const marqueeImages = content.galleryImageUrls?.filter(Boolean)?.length

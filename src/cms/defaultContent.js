@@ -8,6 +8,7 @@ import { buildDefaultNavLinks } from '../components/header/headerDefaults'
 export const defaultSettings = {
   siteName: 'ATS UK',
   logoUrl: '/media/logo.png',
+  hiddenPageIds: [],
   header: {
     navLinks: buildDefaultNavLinks(),
   },

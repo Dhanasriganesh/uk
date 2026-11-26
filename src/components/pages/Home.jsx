@@ -6,9 +6,13 @@ import { HERO_VIDEO_URL } from '../../cms/mediaPaths'
 import WhatWeDo from '../sections/WhatWeDo'
 import CmsPageProvider from '../cms/CmsPageProvider'
 import { CmsVideo } from '../cms/CmsMedia'
+import { useSiteSettings } from '../../context/CmsContext'
+import { getHiddenPageIds, isPageHidden } from '../../cms/pageVisibility'
 
 function Home() {
   const videoRef = useRef(null)
+  const { settings } = useSiteSettings()
+  const hiddenPageIds = getHiddenPageIds(settings)
 
   return (
     <CmsPageProvider pageId="home">
@@ -110,18 +114,26 @@ function Home() {
         </section>
       </main>
 
+      {!isPageHidden('home-what-we-do', hiddenPageIds) && (
       <div className="w-full max-w-full overflow-x-hidden">
         <WhatWeDo />
       </div>
+      )}
+      {!isPageHidden('home-why', hiddenPageIds) && (
       <div className="w-full max-w-full overflow-x-hidden">
         <Why />
       </div>
+      )}
+      {!isPageHidden('home-brands', hiddenPageIds) && (
       <div className="w-full max-w-full overflow-x-hidden">
         <Brands />
       </div>
+      )}
+      {!isPageHidden('home-connect', hiddenPageIds) && (
       <div id="connect-section" className="w-full max-w-full overflow-x-hidden">
         <Connect />
       </div>
+      )}
     </div>
   )
       }}

@@ -10,7 +10,7 @@ function SearchIcon({ className }) {
   )
 }
 
-export default function SiteSearch({ navLinks, className = '', onNavigate }) {
+export default function SiteSearch({ navLinks, hiddenPageIds = [], className = '', onNavigate }) {
   const navigate = useNavigate()
   const listId = useId()
   const rootRef = useRef(null)
@@ -20,7 +20,10 @@ export default function SiteSearch({ navLinks, className = '', onNavigate }) {
   const [activeIndex, setActiveIndex] = useState(-1)
   const fullWidth = className.includes('w-full')
 
-  const searchIndex = useMemo(() => buildSiteSearchIndex(navLinks), [navLinks])
+  const searchIndex = useMemo(
+    () => buildSiteSearchIndex(navLinks, hiddenPageIds),
+    [navLinks, hiddenPageIds]
+  )
   const results = useMemo(() => filterSiteSearch(searchIndex, query), [searchIndex, query])
 
   const showDropdown = open && query.trim().length > 0
