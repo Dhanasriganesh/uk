@@ -23,7 +23,6 @@ function Header() {
   const navLinks = filterNavLinks(mergeNavLinks(settings.header?.navLinks), hiddenPageIds)
   const showQuote = !isPageHidden('contact', hiddenPageIds)
   const logoSrc = settingsMediaUrl(settings.logoUrl) || logo
-  const [openDropdown, setOpenDropdown] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState(null)
   const [headerVisible, setHeaderVisible] = useState(true)
@@ -79,11 +78,11 @@ function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 h-[var(--header-height)] border-b border-[#f1f1f1] bg-white shadow-sm transition-transform duration-300 ease-in-out motion-reduce:transition-none will-change-transform ${
+      className={`fixed top-0 left-0 right-0 z-50 overflow-visible border-b border-[#f1f1f1] bg-white shadow-sm transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
         showHeader ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
-      <div className="site-container flex h-full min-w-0 flex-nowrap items-center gap-2 overflow-hidden sm:gap-3 lg:gap-3 2xl:gap-4">
+      <div className="site-container flex h-[var(--header-height)] min-w-0 flex-nowrap items-center gap-2 overflow-visible sm:gap-3 lg:gap-3 2xl:gap-4">
         <Link to="/" className="flex h-full shrink-0 items-center py-1" aria-label="ATS home">
           <img
             src={logoSrc}
@@ -92,62 +91,56 @@ function Header() {
           />
         </Link>
 
-        <nav className="hidden min-w-0 flex-1 items-center justify-center overflow-hidden xl:flex" aria-label="Main">
-          <ul className="flex min-w-0 flex-nowrap items-center justify-center gap-x-2 lg:gap-x-2.5 xl:gap-x-3 2xl:gap-x-6">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center overflow-visible lg:flex" aria-label="Main">
+          <ul className="flex min-w-0 flex-nowrap items-center justify-center gap-x-1.5 lg:gap-x-2 xl:gap-x-3 2xl:gap-x-6">
             {navLinks.map((link) => (
-              <li key={link.name} className="relative flex list-none items-center">
-                <div
-                  className="relative"
-                  onMouseEnter={() => link.dropdown && setOpenDropdown(link.name)}
-                  onMouseLeave={() => setOpenDropdown(null)}
+              <li key={link.name} className="group relative flex list-none items-center">
+                <Link
+                  to={link.path}
+                  className={`relative inline-flex items-center gap-0.5 whitespace-nowrap py-2 text-[12px] font-semibold leading-none transition-colors xl:text-[13px] 2xl:text-[14px] ${
+                    isActive(link.path) ? 'text-[#dc2626]' : 'text-[#111111] hover:text-[#dc2626]'
+                  }`}
                 >
-                  <Link
-                    to={link.path}
-                    className={`relative inline-flex items-center gap-0.5 whitespace-nowrap py-1 text-[12px] font-semibold leading-none transition-colors xl:text-[13px] 2xl:text-[14px] ${
-                      isActive(link.path) ? 'text-[#dc2626]' : 'text-[#111111] hover:text-[#dc2626]'
-                    }`}
-                  >
-                    {link.name}
-                    {link.dropdown && <ChevronDown />}
-                    {isActive(link.path) && (
-                      <span
-                        className="pointer-events-none absolute -bottom-1 left-1/2 h-[2px] w-7 -translate-x-1/2 rounded-full bg-[#dc2626]"
-                        aria-hidden
-                      />
-                    )}
-                  </Link>
-
-                  {link.dropdown && openDropdown === link.name && (
-                    <div
-                      className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-2"
-                      role="menu"
-                      aria-label={`${link.name} submenu`}
-                    >
-                      <div className="max-h-[min(70vh,28rem)] overflow-y-auto rounded-xl border border-[#f1f1f1] bg-white py-2 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
-                        {link.dropdown.map((item) => (
-                          <Link
-                            key={item.name}
-                            to={item.path}
-                            role="menuitem"
-                            className="block px-5 py-3 text-[14px] font-medium text-[#111111] transition-colors hover:bg-[#fef2f2] hover:text-[#dc2626]"
-                          >
-                            {item.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
+                  {link.name}
+                  {link.dropdown ? <ChevronDown /> : null}
+                  {isActive(link.path) && (
+                    <span
+                      className="pointer-events-none absolute bottom-0.5 left-1/2 h-[2px] w-7 -translate-x-1/2 rounded-full bg-[#dc2626]"
+                      aria-hidden
+                    />
                   )}
-                </div>
+                </Link>
+
+                {link.dropdown ? (
+                  <div
+                    className="invisible absolute left-1/2 top-full z-[60] w-72 -translate-x-1/2 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                    role="menu"
+                    aria-label={`${link.name} submenu`}
+                  >
+                    <div className="max-h-[min(70vh,28rem)] overflow-y-auto rounded-xl border border-[#f1f1f1] bg-white py-2 shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
+                      {link.dropdown.map((item) => (
+                        <Link
+                          key={item.name}
+                          to={item.path}
+                          role="menuitem"
+                          className="block px-5 py-3 text-[14px] font-medium text-[#111111] transition-colors hover:bg-[#fef2f2] hover:text-[#dc2626]"
+                        >
+                          {item.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:ml-0 lg:gap-2">
+        <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
           <SiteSearch
             navLinks={navLinks}
             hiddenPageIds={hiddenPageIds}
-            className="hidden md:block"
+            className="hidden lg:block"
             onNavigate={closeMobile}
           />
 
@@ -166,7 +159,7 @@ function Header() {
 
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#f1f1f1] text-[#111111] xl:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#f1f1f1] text-[#111111] lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -188,7 +181,7 @@ function Header() {
       {mobileOpen && (
         <div
           id="mobile-nav"
-          className="fixed inset-0 z-40 bg-black/40 pt-[var(--header-height)] transition-opacity duration-300 xl:hidden"
+          className="fixed inset-0 z-40 bg-black/40 pt-[var(--header-height)] transition-opacity duration-300 lg:hidden"
           onClick={closeMobile}
         >
           <div
@@ -199,7 +192,7 @@ function Header() {
               <SiteSearch
                 navLinks={navLinks}
                 hiddenPageIds={hiddenPageIds}
-                className="mb-4 w-full xl:hidden"
+                className="mb-4 w-full lg:hidden"
                 onNavigate={closeMobile}
               />
               {navLinks.map((link) => (
@@ -211,8 +204,12 @@ function Header() {
                         isActive(link.path) ? 'text-[#dc2626]' : 'text-[#111111]'
                       }`}
                       onClick={(e) => {
-                        if (link.dropdown) e.preventDefault()
-                        else closeMobile()
+                        if (link.dropdown) {
+                          e.preventDefault()
+                          setMobileExpanded((n) => (n === link.name ? null : link.name))
+                        } else {
+                          closeMobile()
+                        }
                       }}
                     >
                       {link.name}
@@ -220,7 +217,9 @@ function Header() {
                     {link.dropdown && (
                       <button
                         type="button"
-                        className="p-2 text-[#111111]"
+                        className={`p-2 text-[#111111] transition-transform ${
+                          mobileExpanded === link.name ? 'rotate-180' : ''
+                        }`}
                         aria-expanded={mobileExpanded === link.name}
                         aria-label={`Toggle ${link.name}`}
                         onClick={() => setMobileExpanded((n) => (n === link.name ? null : link.name))}

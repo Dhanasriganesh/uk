@@ -14,14 +14,16 @@ function ScrollToTop() {
 
 function Layout() {
   return (
-    <div className="relative w-full max-w-full overflow-x-hidden">
+    <>
       <ScrollToTop />
       <Header />
-      <main className="site-main w-full">
-        <Routers />
-      </main>
-      <Footer />
-    </div>
+      <div className="relative w-full max-w-full overflow-x-hidden">
+        <main className="site-main w-full">
+          <Routers />
+        </main>
+        <Footer />
+      </div>
+    </>
   )
 }
 
