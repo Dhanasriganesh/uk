@@ -27,6 +27,10 @@ const STATIC_PAGE_PATHS = {
   team: '/team',
   news: '/news',
   partners: '/partners',
+  'privacy-policy': '/privacy-policy',
+  terms: '/terms',
+  'cookie-policy': '/cookie-policy',
+  sitemap: '/sitemap',
 }
 
 export const PAGE_PUBLIC_PATHS = {

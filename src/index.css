@@ -15,7 +15,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --header-height: 5.5rem;
+    --header-height: 5.75rem;
     --site-padding-x: 1.25rem;
   }
 }
@@ -23,7 +23,7 @@
 /* 13.3" / short laptop viewports — keep the bar compact so content isn't crowded */
 @media (min-width: 1024px) and (max-height: 900px) {
   :root {
-    --header-height: 4.5rem;
+    --header-height: 5rem;
     --site-padding-x: 1.25rem;
   }
 }
@@ -250,10 +250,12 @@ body {
   overflow-x: hidden;
 }
 
-img,
-video {
-  max-width: 100%;
-  height: auto;
+@layer base {
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* Marquee animation (Brands) */

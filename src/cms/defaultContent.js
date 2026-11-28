@@ -70,10 +70,10 @@ export const defaultSettings = {
       { name: 'YouTube', url: 'https://www.youtube.com/@ATSPackaging-AdvancedToolingSystemsUKLtd' },
     ],
     legalLinks: [
-      { name: 'Privacy Policy', url: '#' },
-      { name: 'Terms & Conditions', url: '#' },
-      { name: 'Cookie Policy', url: '#' },
-      { name: 'Sitemap', url: '/contact' },
+      { name: 'Privacy Policy', url: '/privacy-policy' },
+      { name: 'Terms & Conditions', url: '/terms' },
+      { name: 'Cookie Policy', url: '/cookie-policy' },
+      { name: 'Sitemap', url: '/sitemap' },
     ],
   },
   contact: {
@@ -223,11 +223,11 @@ export const defaultAbout = {
 }
 
 export const defaultContact = {
-  eyebrow: 'GET IN TOUCH',
-  pageTitle: 'Contact',
+  eyebrow: "LET'S BUILD TOGETHER",
+  pageTitle: 'Get in Touch with',
   pageTitleHighlight: 'ATS',
   intro:
-    'Have a question about our engineering, tooling, automation, or consultation services? Get in touch with our team and we will be happy to assist you.',
+    'Discuss your engineering, tooling, automation or consultation needs with our experts.',
   cardsSectionTitle: 'How Can We Help You?',
   contactCards: [
     {
@@ -255,9 +255,11 @@ export const defaultContact = {
       description: 'Friday closing time is 3:00 PM. We are closed at weekends.',
     },
   ],
-  formSectionTitle: 'Send Us an Enquiry',
+  formSectionTitle: 'How can we help you?',
   formSubmitLabel: 'Send Enquiry',
   formSuccessMessage: 'Thank you for contacting ATS! We will get back to you soon.',
+  faqIntro:
+    'Quick answers to common questions about our services, process, and project enquiries.',
   mapEmbedUrl:
     'https://maps.google.com/maps?q=Mfd+House,+Coldred+Road,+Parkwood+Industrial+Estate,+Maidstone,+ME15+9XX,+UK&hl=en&z=15&output=embed',
   quickContactTitle: 'Quick Contact',
@@ -284,6 +286,11 @@ export const defaultContact = {
       question: 'Where are your facilities located?',
       answer:
         'We have manufacturing facilities in Maidstone and Folkestone, Kent, with satellite design, service, and support in the North of England and Asia.',
+    },
+    {
+      question: 'What information should I include in my enquiry?',
+      answer:
+        'Share volumes, materials, timelines, drawings if you have them, and the problem you need solved. The more detail you provide, the faster we can respond.',
     },
   ],
 }

@@ -10,6 +10,7 @@ import {
   mergeLinkColumns,
 } from './footerDefaults'
 import { filterFooterLinkColumns, getHiddenPageIds, isPublicPathHidden } from '../../cms/pageVisibility'
+import { resolveLegalLinkUrl } from '../../cms/legalLinks'
 
 function SocialIcon({ name }) {
   if (name === 'LinkedIn') {
@@ -101,9 +102,9 @@ function Footer() {
   const linkColumns = filterFooterLinkColumns(mergeLinkColumns(footer.linkColumns), hiddenPageIds)
   const highlights = mergeFooterHighlights(footer.highlights)
   const socialLinks = footer.socialLinks || []
-  const legalLinks = (footer.legalLinks || []).filter(
-    (link) => !isPublicPathHidden(link.url || link.path, hiddenPageIds)
-  )
+  const legalLinks = (footer.legalLinks || [])
+    .map((link) => ({ ...link, url: resolveLegalLinkUrl(link) }))
+    .filter((link) => !isPublicPathHidden(link.url, hiddenPageIds))
 
   const contactRows = [
     { Icon: LuMapPin, text: resolveSiteAddress(settings) },
@@ -215,12 +216,7 @@ function Footer() {
                 {legalLinks.map((link, i) => (
                   <React.Fragment key={link.name}>
                     {i > 0 && <span className="px-1 text-[#dc2626]" aria-hidden>|</span>}
-                    <a
-                      href={link.url}
-                      className="text-[#9ca3af] transition-colors hover:text-white"
-                    >
-                      {link.name}
-                    </a>
+                    <FooterNavLink url={link.url}>{link.name}</FooterNavLink>
                   </React.Fragment>
                 ))}
               </div>

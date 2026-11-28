@@ -56,22 +56,35 @@ export const CONTACT_FAQ_DEFAULTS = [
     answer:
       'We have manufacturing facilities in Maidstone and Folkestone, Kent, with satellite design, service, and support in the North of England and Asia.',
   },
+  {
+    question: 'What information should I include in my enquiry?',
+    answer:
+      'Share volumes, materials, timelines, drawings if you have them, and the problem you need solved. The more detail you provide, the faster we can respond.',
+  },
 ]
 
+export const CONTACT_HERO_IMAGE = '/contact/cnc-hero.jpg'
+
+export const CONTACT_WORKS_IMAGE = '/contact/works.jpg'
+
 export const CONTACT_HUB_DEFAULTS = {
-  eyebrow: 'GET IN TOUCH',
-  pageTitle: 'Contact',
+  eyebrow: "LET'S BUILD TOGETHER",
+  pageTitle: 'Get in Touch with',
   pageTitleHighlight: 'ATS',
   intro:
-    'Have a question about our engineering, tooling, automation, or consultation services? Get in touch with our team and we will be happy to assist you.',
+    'Discuss your engineering, tooling, automation or consultation needs with our experts.',
   cardsSectionTitle: 'How Can We Help You?',
-  formSectionTitle: 'Send Us an Enquiry',
+  formSectionTitle: 'How can we help you?',
   formSubmitLabel: 'Send Enquiry',
   formSuccessMessage: 'Thank you for contacting ATS! We will get back to you soon.',
   mapEmbedUrl: ATS_MAP_EMBED_URL,
   quickContactTitle: 'Quick Contact',
   socialSectionTitle: 'Connect With Us',
   faqSectionTitle: 'Frequently Asked Questions',
+  faqIntro:
+    'Quick answers to common questions about our services, process, and project enquiries.',
+  heroImageUrl: CONTACT_HERO_IMAGE,
+  worksImageUrl: CONTACT_WORKS_IMAGE,
 }
 
 const STALE_ADDRESS_MARKERS = ['Beddow Way', 'Aylesford', 'ME20 7BT']

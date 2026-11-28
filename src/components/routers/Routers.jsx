@@ -22,6 +22,10 @@ import LifecycleManagement from '../pages/consultation/Lifecycle'
 import ProjectPlanning from '../pages/consultation/Projectplan'
 import BespokeShowReview from '../pages/consultation/BespokeShowReview'
 import ServiceDetail from '../pages/services/ServiceDetail'
+import PrivacyPolicy from '../pages/legal/PrivacyPolicy'
+import Terms from '../pages/legal/Terms'
+import CookiePolicy from '../pages/legal/CookiePolicy'
+import Sitemap from '../pages/legal/Sitemap'
 import { SERVICES } from '../../cms/servicesRegistry'
 import VisiblePage from '../cms/VisiblePage'
 
@@ -61,6 +65,10 @@ function Routers() {
             <Route path="/lifecycle-management" element={page('lifecycle-management', <LifecycleManagement />)} />
             <Route path="/project-planning" element={page('project-planning', <ProjectPlanning />)} />
             <Route path="/bespoke-show-review-models" element={page('bespoke-show-review-models', <BespokeShowReview />)} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/cookie-policy" element={<CookiePolicy />} />
+            <Route path="/sitemap" element={<Sitemap />} />
         </Routes>
     )
 }

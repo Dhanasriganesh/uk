@@ -9,6 +9,10 @@ const EXTRA_PAGES = [
   { name: 'Turnkey Filling Lines', path: '/turnkey', category: 'Products', keywords: ['filling', 'turnkey'] },
   { name: 'Bespoke Solutions', path: '/bespoke', category: 'Products', keywords: ['bespoke', 'custom'] },
   { name: 'Food & Beverage Lines', path: '/foodbeverage', category: 'Products', keywords: ['food', 'beverage', 'drink'] },
+  { name: 'Privacy Policy', path: '/privacy-policy', category: 'Legal', keywords: ['privacy', 'gdpr', 'data'] },
+  { name: 'Terms & Conditions', path: '/terms', category: 'Legal', keywords: ['terms', 'conditions'] },
+  { name: 'Cookie Policy', path: '/cookie-policy', category: 'Legal', keywords: ['cookie', 'cookies'] },
+  { name: 'Sitemap', path: '/sitemap', category: 'Legal', keywords: ['sitemap', 'map'] },
 ]
 
 function addItem(items, seen, item) {
