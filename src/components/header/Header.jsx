@@ -128,7 +128,7 @@ function Header() {
       }`}
     >
       {/* Main Header */}
-      <div className="site-container flex h-[var(--header-height)] items-center gap-4 lg:gap-6">
+      <div className="site-container flex h-[var(--header-height)] items-center gap-2 laptop:gap-3 xl:gap-6">
 
         {/* Logo */}
         <Link
@@ -139,20 +139,20 @@ function Header() {
           <img
             src={logoSrc}
             alt={settings.siteName || 'ATS'}
-            className="h-12 w-auto max-w-[220px] object-contain sm:h-14 lg:h-[68px]"
+            className="h-11 w-auto max-w-[150px] object-contain sm:h-12 laptop:max-w-[160px] xl:h-[60px] xl:max-w-[200px] 2xl:h-[68px] 2xl:max-w-[220px]"
           />
         </Link>
 
         {/* Brand Divider */}
-        <span className="hidden lg:block h-12 w-px bg-red-500 shrink-0" />
+        <span className="hidden h-9 w-px shrink-0 bg-red-500 laptop:block xl:h-12" />
 
         {/* Desktop Navigation */}
         <nav
           ref={desktopNavRef}
-          className="hidden min-w-0 flex-1 items-center overflow-visible pl-32 xl:pl-48 2xl:pl-64 lg:flex"
+          className="hidden min-w-0 flex-1 items-center overflow-visible laptop:flex laptop:pl-12 xl:pl-48 2xl:pl-64"
           aria-label="Main"
         >
-          <ul className="flex items-center gap-x-5 xl:gap-x-7 2xl:gap-x-9">
+          <ul className="flex items-center gap-x-3 xl:gap-x-6 2xl:gap-x-8">
             {navLinks.map((link) => {
               const isOpen = desktopOpen === link.name
 
@@ -165,7 +165,7 @@ function Header() {
                   to={link.path}
                   aria-expanded={link.dropdown ? isOpen : undefined}
                   aria-haspopup={link.dropdown ? 'menu' : undefined}
-                  className={`relative inline-flex items-center gap-1.5 whitespace-nowrap py-5 text-[14px] xl:text-[15px] font-semibold transition-colors ${
+                  className={`relative inline-flex items-center gap-1 whitespace-nowrap py-4 text-[13px] font-semibold transition-colors xl:gap-1.5 xl:py-5 xl:text-[15px] ${
                     isActive(link.path)
                       ? 'text-red-600'
                       : 'text-gray-900 hover:text-red-600'
@@ -224,14 +224,14 @@ function Header() {
         </nav>
 
         {/* Right Actions */}
-        <div className="ml-auto flex shrink-0 items-center gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2 xl:gap-3">
 
           {/* Search */}
           <SiteSearch
             navLinks={navLinks}
             hiddenPageIds={hiddenPageIds}
             variant="icon"
-            className="hidden lg:block"
+            className="hidden laptop:block"
             onNavigate={closeMobile}
           />
 
@@ -239,9 +239,10 @@ function Header() {
           {showQuote && (
             <Link
               to="/contact"
-              className="hidden lg:inline-flex h-12 items-center gap-3 rounded-xl bg-red-600 px-6 text-[14px] font-semibold text-white transition-all hover:bg-red-700 hover:shadow-lg"
+              className="hidden h-9 items-center gap-1.5 rounded-lg bg-red-600 px-3 text-[13px] font-semibold text-white transition-all hover:bg-red-700 hover:shadow-lg laptop:inline-flex xl:h-12 xl:gap-3 xl:rounded-xl xl:px-6 xl:text-[14px]"
             >
-              Request a Quote
+              <span className="xl:hidden">Quote</span>
+              <span className="hidden xl:inline">Request a Quote</span>
               <ArrowRight />
             </Link>
           )}
@@ -249,7 +250,7 @@ function Header() {
           {/* Mobile Menu Button */}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-gray-900 transition hover:border-red-500 hover:text-red-600 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-gray-900 transition hover:border-red-500 hover:text-red-600 laptop:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -284,7 +285,7 @@ function Header() {
       {mobileOpen && (
         <div
           id="mobile-nav"
-          className="fixed inset-0 z-40 bg-black/40 pt-[var(--header-height)] lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40 pt-[var(--header-height)] laptop:hidden"
           onClick={closeMobile}
         >
           <div
@@ -296,7 +297,7 @@ function Header() {
               <SiteSearch
                 navLinks={navLinks}
                 hiddenPageIds={hiddenPageIds}
-                className="mb-5 w-full lg:hidden"
+                className="mb-5 w-full laptop:hidden"
                 onNavigate={closeMobile}
               />
 
